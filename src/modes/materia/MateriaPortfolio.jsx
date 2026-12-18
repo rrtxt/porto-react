@@ -326,7 +326,7 @@ function ConfigScreen({ theme, onThemeChange, sound, onSoundChange, onModeChange
 export default function MateriaPortfolio({ onModeChange }) {
   const [section, setSection] = useState("status");
   const [theme, setTheme] = useState(() => readStorage("porto-materia-theme") ?? "classic");
-  const [sound, setSound] = useState(() => readStorage("porto-materia-sound") === "on");
+  const [sound, setSound] = useState(() => readStorage("porto-materia-sound") !== "off");
   const isWide = useMediaQuery("(min-width: 900px)");
 
   useEffect(() => {
