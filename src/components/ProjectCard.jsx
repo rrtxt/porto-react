@@ -108,11 +108,17 @@ export default function ProjectCard({ content }) {
           )}
         </div>
       </div>
-      <div>
+      <div className="w-full lg:w-auto flex justify-center">
         {content.doc ? (
-          <img width={450} height={200} src={content.doc} alt={content.title} />
+          <img
+            width={450}
+            height={200}
+            src={content.doc}
+            alt={content.title}
+            className="w-full max-w-[450px] h-auto"
+          />
         ) : (
-          <div className="w-[450px] h-[200px]"></div>
+          <div className="hidden lg:block w-[450px] h-[200px]"></div>
         )}
       </div>
     </div>
