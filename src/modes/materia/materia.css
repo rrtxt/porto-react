@@ -1,0 +1,325 @@
+/* Page chrome while Materia mode is active (attribute set by useUIMode). */
+html[data-ui-mode="materia"],
+html[data-ui-mode="materia"] body {
+  background-color: #000;
+  color-scheme: dark;
+}
+
+html[data-ui-mode="materia"] #root {
+  max-width: none;
+  padding: 0;
+  text-align: left;
+}
+
+/* FF7 main menu layout: content on the left, command menu on the right. */
+.materia-mode {
+  --mako-font-size: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-areas: "main sidebar";
+  align-items: start;
+  gap: 18px;
+  max-width: 1180px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+  box-sizing: border-box;
+}
+
+.materia-main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.materia-sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.materia-location {
+  display: grid;
+  gap: 4px;
+  font-size: 22px;
+}
+
+.materia-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.materia-screen-title {
+  justify-self: start;
+}
+
+.materia-split {
+  display: grid;
+  grid-template-columns: fit-content(380px) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.materia-split--even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.materia-list-window {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+
+/* One line per entry; long titles truncate (full text in the title tooltip). */
+.materia-list-window .mako-list-item {
+  white-space: nowrap;
+}
+
+.materia-list-window .mako-list-item > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.materia-list-window .mako-list-item-qty {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-left: 16px;
+}
+
+.materia-detail {
+  display: grid;
+  gap: 8px;
+}
+
+/* Long-form copy reads better a little smaller than the menu text. */
+.materia-heading {
+  margin: 2px 0;
+  font-size: 34px;
+  font-weight: 400;
+}
+
+.materia-subheading {
+  font-size: 24px;
+}
+
+.materia-prose {
+  margin: 4px 0;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.materia-prose b,
+.materia-prose strong {
+  font-weight: 400;
+  color: var(--mako-ink-yellow);
+}
+
+.materia-bullets {
+  padding-left: 1.2em;
+  list-style: none;
+}
+
+.materia-bullets li {
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.materia-bullets li::before {
+  content: "";
+  position: absolute;
+  left: -1em;
+  top: 0.35em;
+  width: 8px;
+  height: 8px;
+  background: var(--mako-ink-label);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.materia-badges,
+.materia-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.materia-equip {
+  margin-top: 6px;
+}
+
+.materia-equip dd {
+  text-align: right;
+}
+
+.materia-equip--status {
+  padding: 8px 12px 4px;
+}
+
+.materia-orbs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+  margin-top: 6px;
+  font-size: 22px;
+}
+
+.materia-orb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.materia-orb {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background: var(--mako-orb-magic-url) center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+.materia-orb-item:nth-child(3n + 2) .materia-orb {
+  background-image: var(--mako-orb-support-url);
+}
+
+.materia-orb-item:nth-child(3n + 3) .materia-orb {
+  background-image: var(--mako-orb-command-url);
+}
+
+.materia-shot {
+  margin: 6px 0;
+  border: 2px solid var(--mako-border-mid);
+  background: #0c0c18;
+  line-height: 0;
+}
+
+.materia-shot img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+/* Contact links get the FF7 hand cursor on hover/focus. */
+.materia-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.materia-links a {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 8px 4px 40px;
+  color: var(--mako-ink);
+  font-weight: 400;
+  outline: none;
+}
+
+.materia-links a:hover,
+.materia-links a:focus-visible {
+  background: #ffffff0f;
+  color: var(--mako-ink);
+}
+
+.materia-links a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 36px;
+  height: 23px;
+  margin-top: -12px;
+  background: var(--mako-cursor-url) center / contain no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 1px #000000d9);
+  opacity: 0;
+}
+
+.materia-links a:hover::before,
+.materia-links a:focus-visible::before {
+  opacity: 1;
+  animation: 0.8s steps(2, end) infinite mako-cursor-bob;
+}
+
+.materia-config {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 28px;
+}
+
+@media (max-width: 1099px) {
+  .materia-split:not(.materia-split--even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .materia-list-window {
+    position: static;
+  }
+}
+
+@media (max-width: 899px) {
+  .materia-mode {
+    --mako-font-size: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "sidebar" "main";
+    padding-top: 12px;
+  }
+
+  .materia-sidebar {
+    top: 0;
+    z-index: 10;
+  }
+
+  /* Room for the hand cursor, which sits left of each item. */
+  .materia-menu {
+    padding-left: 30px;
+  }
+
+  .materia-split--even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .materia-config {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .materia-config > span:not(:first-child) {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .materia-mode .mako-character {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .materia-mode .mako-character > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .materia-mode .mako-portrait {
+    width: 80px;
+    height: 90px;
+  }
+
+  .materia-orbs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .materia-list-window {
+    --mako-font-size: 19px;
+  }
+
+  .materia-links a {
+    flex-direction: column;
+    gap: 0;
+  }
+}
