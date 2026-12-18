@@ -10,7 +10,7 @@ export default function ModeToggle({ mode, onModeChange }) {
     <div
       role="radiogroup"
       aria-label="UI mode"
-      className={`fixed bottom-4 right-4 z-[100] flex gap-1 p-1 rounded-full text-sm shadow-lg ${
+      className={`fixed bottom-4 left-1/2 -translate-x-1/2 md:left-auto md:right-4 md:translate-x-0 z-[100] flex gap-1 p-1 rounded-full text-sm shadow-lg ${
         isMateria
           ? "bg-[#000050] border-2 border-[#eceef2] text-[#f0f0f4]"
           : "bg-white border border-gray-200 text-[#212529]"
