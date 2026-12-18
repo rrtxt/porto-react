@@ -136,7 +136,11 @@ function StatusScreen() {
       <div className="materia-split materia-split--even">
         <Window>
           <div className="mako-label">Equip</div>
-          <StatTable rows={EQUIPMENT} className="materia-equip" />
+          <StatTable
+            rows={EQUIPMENT}
+            className="materia-equip materia-equip--status"
+            style={{ gap: 10 }}
+          />
         </Window>
         <Window>
           <div className="mako-label">Materia</div>
