@@ -188,16 +188,18 @@ html[data-ui-mode="materia"] #root {
   background-image: var(--mako-orb-command-url);
 }
 
+/* Fixed frame so the layout doesn't jump while a GIF loads. */
 .materia-shot {
   margin: 6px 0;
   border: 2px solid var(--mako-border-mid);
   background: #0c0c18;
   line-height: 0;
+  aspect-ratio: 16 / 9;
 }
 
 .materia-shot img {
   width: 100%;
-  max-height: 340px;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -261,6 +263,14 @@ html[data-ui-mode="materia"] #root {
 
   .materia-list-window {
     position: static;
+  }
+
+  /* Stacked under the list: a tall detail keeps the page from shrinking
+     (and scrolling the list away) when a shorter entry is selected. Only
+     needs to fill the viewport below the sticky menu and page padding. */
+  .materia-detail {
+    min-height: calc(100vh - 220px);
+    align-content: start;
   }
 }
 
